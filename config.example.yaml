@@ -1,0 +1,150 @@
+# Configuration Example
+# Copy this to config.yaml and customize
+
+# ==================== TRADING PARAMETERS ====================
+trading:
+  # Trading pair (Binance format)
+  symbol: "ETH/USDT"
+  
+  # Timeframe: "1m", "5m", "15m", "1h", "4h", "1d"
+  timeframe: "1h"
+  
+  # Number of historical bars to fetch
+  bars: 450
+  
+  # Minimum % move to confirm order block
+  min_ob_move_pct: 2.0
+
+# ==================== INDICATORS ====================
+indicators:
+  # RSI settings
+  rsi_period: 14
+  rsi_oversold: 30
+  rsi_overbought: 70
+  
+  # Swing detection (for divergence)
+  swing_order: 5
+  
+  # Volume confirmation (multiplier over average)
+  volume_multiplier: 1.5
+  
+  # Minimum confluences required for signal
+  confluence_min: 3
+
+# ==================== RISK MANAGEMENT ====================
+risk:
+  # Stop-loss percentage
+  stop_loss_pct: 2.0
+  
+  # Take-profit percentage
+  take_profit_pct: 4.0
+  
+  # Position size in USD (or use dynamic_sizing)
+  position_size: 1000
+  
+  # Use dynamic position sizing based on confidence
+  dynamic_sizing: false
+  
+  # Maximum risk per trade (% of equity)
+  max_risk_per_trade_pct: 2.0
+  
+  # Maximum daily loss (% of starting equity)
+  max_daily_loss_pct: 5.0
+  
+  # Maximum concurrent open trades
+  max_open_trades: 3
+  
+  # Initial capital for backtesting
+  initial_capital: 10000
+
+# ==================== EXCHANGE (FOR LIVE TRADING) ====================
+exchange:
+  # Exchange name: "binance", "kraken", "coinbase", etc.
+  name: "binance"
+  
+  # Use testnet for paper trading (ALWAYS start here!)
+  testnet: true
+  
+  # API credentials (KEEP SECRET!)
+  api_key: ""
+  api_secret: ""
+  
+  # Rate limiting
+  enable_rate_limit: true
+
+# ==================== TELEGRAM ALERTS ====================
+telegram:
+  # Enable/disable alerts
+  enabled: false
+  
+  # Bot token from @BotFather
+  bot_token: ""
+  
+  # Your chat ID from @userinfobot
+  chat_id: ""
+  
+  # Alert types to send
+  alerts:
+    - "buy_signal"
+    - "sell_signal"
+    - "trade_closed"
+    - "daily_summary"
+    - "errors"
+
+# ==================== ADVANCED FEATURES ====================
+advanced:
+  # Use machine learning for trade quality prediction
+  use_ml: false
+  
+  # Minimum trades needed to train ML model
+  ml_min_trades: 20
+  
+  # Market regime detection
+  use_regime_detection: false
+  
+  # Multi-timeframe analysis
+  use_multi_timeframe: false
+  higher_timeframes:
+    - "4h"
+    - "1d"
+
+# ==================== OPTIMIZATION ====================
+optimization:
+  # Parameter ranges for optimization
+  stop_loss_range: [1.5, 2.0, 2.5, 3.0, 4.0]
+  take_profit_range: [3.0, 4.0, 5.0, 6.0]
+  confluence_range: [2, 3, 4]
+  
+  # Optimization metric: "return", "sharpe", "win_rate"
+  optimize_for: "return"
+  
+  # Minimum trades for valid optimization
+  min_trades: 10
+
+# ==================== LOGGING ====================
+logging:
+  # Log level: "DEBUG", "INFO", "WARNING", "ERROR"
+  level: "INFO"
+  
+  # Log to file
+  file_logging: true
+  log_file: "trading_bot.log"
+  
+  # Log trades to CSV
+  save_trades: true
+  trades_file: "trades.csv"
+
+# ==================== BACKTESTING ====================
+backtest:
+  # Include slippage in backtest
+  slippage_pct: 0.1
+  
+  # Include trading fees
+  fee_pct: 0.1
+  
+  # Plot minimum bars in chart
+  plot_min_bars: 400
+  
+  # Save backtest results
+  save_results: true
+  results_file: "backtest_results.json"
